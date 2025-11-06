@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindfulSupport - Mental Health Chatbot</title>
+    <link href="https://cdn.jsdelivr.net/npm/lucide-static@0.263.1/font/lucide.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --light: #f0f9ff;
+            --dark: #1e293b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gray: #6b7280;
+            --gray-light: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav ul li a:hover {
+            opacity: 0.8;
+        }
+
+        .auth-buttons button {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .auth-buttons button:hover {
+            background: var(--light);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 0 4rem;
+            background: linear-gradient(rgba(79, 70, 229, 0.05), rgba(79, 70, 229, 0.1));
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cta-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--light);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* Features */
+        .features {
+            padding: 5rem 0;
+            background: var(--light);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            background: var(--primary);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .feature-icon i {
+            font-size: 1.8rem;
+        }
+
+        .feature-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            counter-reset: step-counter;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            padding-top: 4rem;
+        }
+
+        .step::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* Chatbot Popup */
+        #chatbotToggle {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: var(--primary);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        #chatbotToggle:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        #chatbotToggle i {
+            font-size: 1.5rem;
+        }
+
+        #chatbotPopup {
+            position: fixed;
+            bottom: 95px;
+            right: 25px;
+            width: 380px;
+            height: 550px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        #chatbotPopup.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h3 {
+            display: flex;
+            align-items: center;
+        }
+
+        .chat-header h3 i {
+            margin-right: 10px;
+        }
+
+        .close-chat {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .chat-body {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            background: #f8fafc;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            display: flex;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message.bot {
+            justify-content: flex-start;
+        }
+
+        .message-content {
+            max-width: 80%;
+            padding: 0.75rem 1rem;
+            border-radius: 18px;
+            position: relative;
+        }
+
+        .user .message-content {
+            background: var(--primary);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .bot .message-content {
+            background: white;
+            color: var(--dark);
+            border: 1px solid var(--gray-light);
+            border-bottom-left-radius: 5px;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            opacity: 0.7;
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 1rem;
+            align-self: flex-start;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #4f46e5;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out;
+        }
+
+        .dot:nth-child(2) { animation-delay: 0.2s; }
+        .dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0.8); }
+            40% { transform: scale(1.2); }
+        }
+
+        .chat-input {
+            padding: 1rem;
+            border-top: 1px solid var(--gray-light);
+            display: flex;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 25px;
+            outline: none;
+        }
+
+        .chat-input button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            margin-left: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .chat-input button:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Auth Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            width: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 5px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+        }
+
+        .form-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .form-button:hover {
+            background: var(--primary-dark);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--gray);
+        }
+
+        .form-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        /* Personality Test */
+        .test-container {
+            padding: 1.5rem;
+        }
+
+        .test-question {
+            margin-bottom: 1.5rem;
+        }
+
+        .test-question p {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .options label {
+            display: block;
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .options label:hover {
+            background: #f5f7ff;
+        }
+
+        .options input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        /* Results and Appointment */
+        .results-container {
+            padding: 1.5rem;
+        }
+
+        .appointment-option {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .appointment-button {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            display: block;
+            width: 100%;
+        }
+
+        .appointment-button:hover {
+            background: #059669;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #374151;
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        /* Quick Questions */
+        .quick-questions {
+            padding: 1rem;
+            border-top: 1px solid var(--gray-light);
+            background: white;
+        }
+
+        .quick-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .quick-btn {
+            background: var(--light);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quick-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            nav ul li {
+                margin: 0 0.5rem;
+            }
+            
+            .auth-buttons {
+                margin-top: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            #chatbotPopup {
+                width: 90%;
+                right: 5%;
+                height: 70vh;
+                bottom: 100px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="lucide lucide-brain"></i>
+                <span>MindfulSupport</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#stats">Statistics</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button id="loginBtn">Login</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content fade-in">
+            <h1>Your Mental Health Support Companion</h1>
+            <p>Get personalized mental health support, coping strategies, and professional resources with our AI-powered chatbot.</p>
+            <button class="cta-button" id="heroChatBtn">Start Chatting Now</button>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats" id="stats">
+        <div class="container">
+            <div class="section-title">
+                <h2>Mental Health Statistics</h2>
+                <p>Understanding the scope of mental health challenges helps us provide better support.</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">1 in 5</div>
+                    <div class="stat-label">Adults experience mental illness each year</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">50%</div>
+                    <div class="stat-label">Of all lifetime mental illness begins by age 14</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">70-90%</div>
+                    <div class="stat-label">Of people with mental illness see improvement with treatment</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">40%</div>
+                    <div class="stat-label">Of adults with mental illness receive no treatment</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>How We Can Help</h2>
+                <p>Our AI-powered chatbot provides immediate support and resources for your mental wellbeing.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="lucide lucide-message-circle"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Access mental health support anytime, anywhere with our always-available chatbot.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="lucide lucide-brain"></i>
+                    </div>
+                    <h3>Personalized Advice</h3>
+                    <p>Get tailored coping strategies based on your unique situation and personality.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="lucide lucide-shield"></i>
+                    </div>
+                    <h3>Safe & Confidential</h3>
+                    <p>Your conversations are private and secure, creating a safe space for sharing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>How It Works</h2>
+                <p>Getting support is simple with our three-step process.</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <h3>Create Account</h3>
+                    <p>Sign up for a free account to get started with personalized support.</p>
+                </div>
+                <div class="step">
+                    <h3>Take Assessment</h3>
+                    <p>Complete a brief personality test to help us understand your needs.</p>
+                </div>
+                <div class="step">
+                    <h3>Chat & Get Support</h3>
+                    <p>Start chatting with our AI assistant and receive tailored advice.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot Toggle Button -->
+    <div id="chatbotToggle">
+        <i class="lucide lucide-message-circle"></i>
+    </div>
+
+    <!-- Chatbot Popup -->
+    <div id="chatbotPopup">
+        <div class="chat-header">
+            <h3><i class="lucide lucide-brain"></i> MindfulBot</h3>
+            <button class="close-chat">&times;</button>
+        </div>
+        <div class="chat-body" id="chatMessages">
+            <div class="message bot">
+                <div class="message-content">
+                    <p>Hello! I'm here to support your mental wellbeing. Please login or create an account to get started.</p>
+                    <div class="message-time">Just now</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-questions">
+            <div class="quick-buttons">
+                <button class="quick-btn" data-question="I'm feeling anxious">I'm feeling anxious</button>
+                <button class="quick-btn" data-question="I'm stressed about work">I'm stressed about work</button>
+                <button class="quick-btn" data-question="I need coping strategies">I need coping strategies</button>
+                <button class="quick-btn" data-question="Show me resources">Show me resources</button>
+            </div>
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="userInput" placeholder="Type your message..." disabled>
+            <button id="sendMessage"><i class="lucide lucide-send"></i></button>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Login to MindfulSupport</h3>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="Your email address">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Your password">
+                </div>
+                <button class="form-button" id="loginSubmit">Login</button>
+                <div class="form-footer">
+                    Don't have an account? <a id="switchToRegister">Register here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create an Account</h3>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" placeholder="Your email address">
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" placeholder="Create a password">
+                </div>
+                <button class="form-button" id="registerSubmit">Create Account</button>
+                <div class="form-footer">
+                    Already have an account? <a id="switchToLogin">Login here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Personality Test Modal -->
+    <div class="modal" id="testModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Personality Assessment</h3>
+            </div>
+            <div class="modal-body test-container">
+                <p>Please answer these questions to help us understand your current mental state and provide better support.</p>
+                
+                <div class="test-question">
+                    <p>1. How often do you feel anxious or worried?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="0"> Rarely or never</label>
+                        <label><input type="radio" name="q1" value="1"> Sometimes</label>
+                        <label><input type="radio" name="q1" value="2"> Often</label>
+                        <label><input type="radio" name="q1" value="3"> Almost always</label>
+                    </div>
+                </div>
+                
+                <div class="test-question">
+                    <p>2. How would you describe your sleep quality?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="0"> Excellent</label>
+                        <label><input type="radio" name="q2" value="1"> Good</label>
+                        <label><input type="radio" name="q2" value="2"> Fair</label>
+                        <label><input type="radio" name="q2" value="3"> Poor</label>
+                    </div>
+                </div>
+                
+                <div class="test-question">
+                    <p>3. How often do you feel overwhelmed by daily tasks?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="0"> Rarely or never</label>
+                        <label><input type="radio" name="q3" value="1"> Sometimes</label>
+                        <label><input type="radio" name="q3" value="2"> Often</label>
+                        <label><input type="radio" name="q3" value="3"> Almost always</label>
+                    </div>
+                </div>
+                
+                <button class="form-button" id="submitTest">Submit Assessment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div class="modal" id="resultsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Your Assessment Results</h3>
+            </div>
+            <div class="modal-body results-container">
+                <div id="resultsContent">
+                    <!-- Results will be dynamically inserted here -->
+                </div>
+                
+                <div class="appointment-option">
+                    <h4>Consider Professional Help</h4>
+                    <p>If your assessment indicates you might benefit from professional support, we can help connect you with licensed therapists.</p>
+                    <p><strong>Consultation Fee:</strong> $50 per session (insurance may cover)</p>
+                    <button class="appointment-button" id="bookAppointment">Book an Appointment</button>
+                </div>
+                
+                <div class="form-footer">
+                    <a id="startChatting">Start Chatting with MindfulBot</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="resources">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MindfulSupport</h3>
+                    <p>Your mental health companion providing 24/7 support and resources.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#stats">Statistics</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Coping Strategies</a></li>
+                        <li><a href="#">Meditation Guides</a></li>
+                        <li><a href="#">Crisis Resources</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 MindfulSupport. This is a demonstration tool and not a substitute for professional mental health care.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const chatbotToggle = document.getElementById('chatbotToggle');
+        const chatbotPopup = document.getElementById('chatbotPopup');
+        const closeChat = document.querySelector('.close-chat');
+        const chatMessages = document.getElementById('chatMessages');
+        const userInput = document.getElementById('userInput');
+        const sendMessage = document.getElementById('sendMessage');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginModal = document.getElementById('loginModal');
+        const registerModal = document.getElementById('registerModal');
+        const testModal = document.getElementById('testModal');
+        const resultsModal = document.getElementById('resultsModal');
+        const switchToRegister = document.getElementById('switchToRegister');
+        const switchToLogin = document.getElementById('switchToLogin');
+        const loginSubmit = document.getElementById('loginSubmit');
+        const registerSubmit = document.getElementById('registerSubmit');
+        const submitTest = document.getElementById('submitTest');
+        const bookAppointment = document.getElementById('bookAppointment');
+        const startChatting = document.getElementById('startChatting');
+        const heroChatBtn = document.getElementById('heroChatBtn');
+        const quickButtons = document.querySelectorAll('.quick-btn');
+
+        // State
+        let messages = [];
+        let isLoggedIn = false;
+        let currentUser = null;
+        let isTyping = false;
+        let personalityScore = 0;
+
+        // Event Listeners
+        chatbotToggle.addEventListener('click', () => {
+            chatbotPopup.classList.toggle('active');
+            if (chatbotPopup.classList.contains('active')) {
+                userInput.focus();
+            }
+        });
+
+        closeChat.addEventListener('click', () => {
+            chatbotPopup.classList.remove('active');
+        });
+
+        heroChatBtn.addEventListener('click', () => {
+            chatbotPopup.classList.add('active');
+            userInput.focus();
+        });
+
+        loginBtn.addEventListener('click', () => {
+            loginModal.classList.add('active');
+        });
+
+        switchToRegister.addEventListener('click', () => {
+            loginModal.classList.remove('active');
+            registerModal.classList.add('active');
+        });
+
+        switchToLogin.addEventListener('click', () => {
+            registerModal.classList.remove('active');
+            loginModal.classList.add('active');
+        });
+
+        // Close modals when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        // Login functionality
+        loginSubmit.addEventListener('click', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (email && password) {
+                // Simple validation - in a real app, this would connect to a backend
+                currentUser = { email, name: email.split('@')[0] };
+                isLoggedIn = true;
+                loginModal.classList.remove('active');
+                addMessage(Welcome back! Let's start with a quick assessment to understand your needs., 'bot');
+                setTimeout(() => {
+                    testModal.classList.add('active');
+                }, 1500);
+            }
+        });
+
+        // Register functionality
+        registerSubmit.addEventListener('click', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            if (name && email && password) {
+                // Simple validation - in a real app, this would connect to a backend
+                currentUser = { email, name };
+                isLoggedIn = true;
+                registerModal.classList.remove('active');
+                addMessage(Welcome, ${name}! Let's start with a quick assessment to understand your needs., 'bot');
+                setTimeout(() => {
+                    testModal.classList.add('active');
+                }, 1500);
+            }
+        });
+
+        // Submit personality test
+        submitTest.addEventListener('click', (e) => {
+            e.preventDefault();
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const q3 = document.querySelector('input[name="q3"]:checked');
+            
+            if (q1 && q2 && q3) {
+                personalityScore = parseInt(q1.value) + parseInt(q2.value) + parseInt(q3.value);
+                testModal.classList.remove('active');
+                showResults();
+            }
+        });
+
+        // Show results based on personality test
+        function showResults() {
+            const resultsContent = document.getElementById('resultsContent');
+            let resultHTML = '';
+            
+            if (personalityScore <= 3) {
+                resultHTML = `
+                    <h4>Great news!</h4>
+                    <p>Your assessment shows you're managing well overall. You might benefit from occasional check-ins and maintaining your healthy habits.</p>
+                    <p><strong>Suggested focus:</strong> Maintenance and prevention strategies</p>
+                `;
+            } else if (personalityScore <= 6) {
+                resultHTML = `
+                    <h4>Some areas to focus on</h4>
+                    <p>You're experiencing some challenges that could benefit from additional support. Regular mindfulness practices and coping strategies could help.</p>
+                    <p><strong>Suggested focus:</strong> Stress management and self-care techniques</p>
+                `;
+            } else {
+                resultHTML = `
+                    <h4>Time for extra support</h4>
+                    <p>Your assessment indicates you might be dealing with significant challenges. Professional support alongside our chatbot could be beneficial.</p>
+                    <p><strong>Suggested focus:</strong> Professional guidance and structured support</p>
+                `;
+            }
+            
+            resultsContent.innerHTML = resultHTML;
+            resultsModal.classList.add('active');
+        }
+
+        // Book appointment
+        bookAppointment.addEventListener('click', () => {
+            resultsModal.classList.remove('active');
+            addMessage(I've noted your interest in professional support. Our team will contact you within 24 hours to schedule an appointment., 'bot');
+            setTimeout(() => {
+                addMessage(In the meantime, is there anything specific you'd like to talk about?, 'bot');
+            }, 2000);
+        });
+
+        // Start chatting after results
+        startChatting.addEventListener('click', () => {
+            resultsModal.classList.remove('active');
+            userInput.disabled = false;
+            addMessage(I'm here to listen and support you. What's on your mind today?, 'bot');
+        });
+
+        // Send message functionality
+        sendMessage.addEventListener('click', (e) => {
+            e.preventDefault();
+            handleUserInput();
+        });
+
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                handleUserInput();
+            }
+        });
+
+        // Quick question buttons
+        quickButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                if (!isLoggedIn) {
+                    loginModal.classList.add('active');
+                    return;
+                }
+                
+                userInput.value = button.dataset.question;
+                handleUserInput();
+            });
+        });
+
+        function handleUserInput() {
+            if (!userInput.value.trim() || isTyping) return;
+            
+            if (!isLoggedIn) {
+                loginModal.classList.add('active');
+                return;
+            }
+            
+            addMessage(userInput.value, 'user');
+            userInput.value = '';
+            
+            // Show typing indicator
+            isTyping = true;
+            const typingIndicator = document.createElement('div');
+            typingIndicator.className = 'typing-indicator';
+            typingIndicator.innerHTML = `
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            `;
+            chatMessages.appendChild(typingIndicator);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // Simulate bot response after a delay
+            setTimeout(() => {
+                chatMessages.removeChild(typingIndicator);
+                generateBotResponse();
+                isTyping = false;
+            }, 1500);
+        }
+
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = message ${sender};
+            
+            const messageContent = document.createElement('div');
+            messageContent.className = 'message-content';
+            
+            const messageText = document.createElement('p');
+            messageText.textContent = text;
+            
+            const messageTime = document.createElement('div');
+            messageTime.className = 'message-time';
+            messageTime.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            messageContent.appendChild(messageText);
+            messageContent.appendChild(messageTime);
+            messageDiv.appendChild(messageContent);
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // Add to messages history
+            messages.push({ text, sender, time: new Date() });
+        }
+
+        function generateBotResponse() {
+            const lastUserMessage = messages.filter(m => m.sender === 'user').pop();
+            if (!lastUserMessage) return;
+            
+            const userText = lastUserMessage.text.toLowerCase();
+            let response = '';
+            
+            if (userText.includes('anxious') || userText.includes('anxiety') || userText.includes('nervous')) {
+                response = "I understand you're feeling anxious. Let's try a breathing exercise: Inhale slowly for 4 seconds, hold for 4 seconds, exhale for 6 seconds. Repeat 5 times. How does that feel?";
+            } else if (userText.includes('stress') || userText.includes('stressed') || userText.includes('overwhelm')) {
+                response = "Stress can be overwhelming. Try the 5-4-3-2-1 technique: Name 5 things you can see, 4 things you can feel, 3 things you can hear, 2 things you can smell, and 1 thing you can taste. This can help ground you in the present moment.";
+            } else if (userText.includes('sad') || userText.includes('depress') || userText.includes('down')) {
+                response = "I'm sorry you're feeling this way. It might help to engage in a small positive activity, like listening to calming music or taking a short walk. Remember that these feelings are temporary.";
+            } else if (userText.includes('resource') || userText.includes('help') || userText.includes('support')) {
+                response = "I can suggest several resources. Would you like information about breathing exercises, meditation guides, crisis hotlines, or mental health professionals in your area?";
+            } else if (userText.includes('sleep') || userText.includes('insomnia') || userText.includes('tired')) {
+                response = "Sleep issues can significantly impact mental health. Try establishing a regular sleep schedule, avoiding screens before bed, and creating a calming bedtime routine. Would you like more specific sleep tips?";
+            } else {
+                response = "Thank you for sharing. I'm here to listen and support you. Would you like to talk more about what you're experiencing, or would you prefer some coping strategies?";
+            }
+            
+            addMessage(response, 'bot');
+        }
+
+        // Initialize
+        userInput.disabled = true;
+    </script>
+</body>
+</html>
